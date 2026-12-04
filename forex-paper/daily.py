@@ -2,7 +2,8 @@
 1. Fetch the ECB 90-day euro reference rates XML directly.
 2. Sanity-check the values and add only dates newer than the newest row already in ecb_rates.csv / g10_rates.csv
    (existing rows are never changed).
-3. Run sim.py (breakout line) and carry.py (carry line).
+3. Run sim.py (breakout line) and carry.py (carry line), then ema.py (EMA trend line; a failure there is noted
+   and never stops the other two).
 4. Add one row to the table in log.md and update status.json (consecutive data failures).
 Test window: runs 2026-11-23 to 2026-12-18; outside it, exits without changes unless FORCE_RUN=1.
 policy_rates.csv is not refreshed here (no reliable free source a script can check); it is kept as set and edited by hand."""
@@ -59,6 +60,24 @@ def main():
     status["last_run"] = today
     for s in ("sim.py", "carry.py"):
         subprocess.run([sys.executable, "-I", P(s)], check=True, stdout=subprocess.DEVNULL)
+    prev_e = json.load(open(P("ema_state.json"))) if os.path.exists(P("ema_state.json")) else {"trades": [], "open_positions": {}}
+    try:
+        subprocess.run([sys.executable, "-I", P("ema.py")], check=True, stdout=subprocess.DEVNULL)
+        es = json.load(open(P("ema_state.json")))
+        for t in es["trades"][len(prev_e["trades"]):]:
+            note.append(f"EMA exit {t['pair']} {'long' if t['side'] == 1 else 'short'} ({t['reason']}) P&L {t['pnl']:+.2f}")
+        for pair, o in es["open_positions"].items():
+            if pair not in prev_e["open_positions"] or prev_e["open_positions"][pair]["entry_date"] != o["entry_date"]:
+                note.append(f"EMA new {pair} {'long' if o['side'] == 1 else 'short'} at {o['entry']} ({o['entry_date']})")
+        status["ema_trend"] = {"file": "ema_state.json", "last_data_date": es["last_data_date"], "equity": es["equity"],
+                               "return_pct": es["return_pct"], "max_drawdown_pct": es["max_drawdown_pct"],
+                               "closed_trades": es["closed_trades"], "history_ok": es["history_ok"],
+                               "open_positions": {p: {"side": "long" if o["side"] == 1 else "short", "entry": o["entry"],
+                                                      "entry_date": o["entry_date"], "stop": o["stop"]}
+                                                  for p, o in es["open_positions"].items()},
+                               "ema20_vs_50": {p: v["ema20_vs_50"] for p, v in es["indicators"].items()}}
+    except Exception as e:
+        note.append(f"EMA line error: {type(e).__name__}"[:80])
     st, cs = json.load(open(P("state.json"))), json.load(open(P("carry_state.json")))
     for t in st["trades"][len(prev["trades"]):]:
         note.append(f"exit {t['pair']} {'long' if t['side'] == 1 else 'short'} ({t['reason']}) P&L {t['pnl']:+.2f}")
