@@ -15,7 +15,7 @@ jobs:
         run: |
           curl -sSfL -A "forex-paper-bot (paper trading simulation)" -o /tmp/h.zip https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip
           cd /tmp && unzip -o h.zip
-          python3 - <<'PY'
+          python3 - <<PY
           import csv
           rows = list(csv.DictReader(open("/tmp/eurofxref-hist.csv")))
           out = []
@@ -23,7 +23,7 @@ jobs:
               v = [r.get(c, "").strip() for c in ("USD", "GBP", "JPY")]
               if all(x and x != "N/A" for x in v): out.append([r["Date"].strip()] + v)
           out.sort(reverse=True)
-          with open("forex-paper/ema_history.csv", "w", newline="") as fh:
+          with open("$GITHUB_WORKSPACE/forex-paper/ema_history.csv", "w", newline="") as fh:
               w = csv.writer(fh, lineterminator="\n"); w.writerow(["Date", "USD", "GBP", "JPY"]); w.writerows(out)
           print(len(out), out[0], out[-1])
           PY
