@@ -1,0 +1,36 @@
+name: One-off seed of EMA history (temporary)
+# Runs once on push to the work branch to download the ECB full history; removed before merge.
+on:
+  push:
+    branches: [claude/project-thread-z54j03]
+    paths: [.github/workflows/seed-ema-history.yml]
+permissions:
+  contents: write
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download ECB history
+        run: |
+          curl -sSfL -A "forex-paper-bot (paper trading simulation)" -o /tmp/h.zip https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip
+          cd /tmp && unzip -o h.zip
+          python3 - <<'PY'
+          import csv
+          rows = list(csv.DictReader(open("/tmp/eurofxref-hist.csv")))
+          out = []
+          for r in rows:
+              v = [r.get(c, "").strip() for c in ("USD", "GBP", "JPY")]
+              if all(x and x != "N/A" for x in v): out.append([r["Date"].strip()] + v)
+          out.sort(reverse=True)
+          with open("forex-paper/ema_history.csv", "w", newline="") as fh:
+              w = csv.writer(fh, lineterminator="\n"); w.writerow(["Date", "USD", "GBP", "JPY"]); w.writerows(out)
+          print(len(out), out[0], out[-1])
+          PY
+      - name: Commit
+        run: |
+          git config user.name "forex-paper-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add forex-paper/ema_history.csv
+          git commit -m "Seed ECB history for EMA trend line"
+          git push
