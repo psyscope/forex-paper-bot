@@ -1,11 +1,11 @@
 {
- "last_data_date": "2026-12-02",
- "days_of_history": 47,
- "equity": 10284.64,
- "return_pct": 2.85,
- "realized_equity": 10000.0,
- "closed_trades": 0,
- "win_rate_pct": null,
+ "last_data_date": "2026-12-03",
+ "days_of_history": 48,
+ "equity": 10251.51,
+ "return_pct": 2.52,
+ "realized_equity": 9876.02,
+ "closed_trades": 1,
+ "win_rate_pct": 0.0,
  "max_drawdown_pct": 1.12,
  "open_positions": {
   "GBPUSD": {
@@ -14,7 +14,7 @@
    "entry": 1.31513,
    "units": 13475,
    "stop": 1.32255,
-   "last": 1.30191
+   "last": 1.2982
   },
   "EURUSD": {
    "side": -1,
@@ -22,17 +22,22 @@
    "entry": 1.0939,
    "units": 13459,
    "stop": 1.10133,
-   "last": 1.0856
-  },
-  "USDJPY": {
+   "last": 1.0827
+  }
+ },
+ "trades": [
+  {
    "side": 1,
    "entry_date": "2026-12-02",
    "entry": 161.35777,
    "units": 19421,
    "stop": 160.52691,
-   "last": 161.35777
+   "pair": "USDJPY",
+   "exit_date": "2026-12-03",
+   "exit": 160.34913,
+   "pnl": -123.98,
+   "reason": "stop"
   }
- },
- "trades": [],
+ ],
  "trend_filter": "none yet (<50 days)"
 }
