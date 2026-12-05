@@ -2,7 +2,8 @@
 1. Fetch the ECB 90-day euro reference rates XML directly.
 2. Sanity-check the values and add only dates newer than the newest row already in ecb_rates.csv / g10_rates.csv
    (existing rows are never changed).
-3. Run sim.py (breakout line) and carry.py (carry line).
+3. Run sim.py (breakout line) and carry.py (carry line), then sma50.py (50-day average line; a failure there
+   is noted and never stops the other two).
 4. Add one row to the table in log.md and update status.json (consecutive data failures).
 Test window: runs 2026-11-23 to 2026-12-18; outside it, exits without changes unless FORCE_RUN=1.
 policy_rates.csv is not refreshed here (no reliable free source a script can check); it is kept as set and edited by hand."""
@@ -59,6 +60,22 @@ def main():
     status["last_run"] = today
     for s in ("sim.py", "carry.py"):
         subprocess.run([sys.executable, "-I", P(s)], check=True, stdout=subprocess.DEVNULL)
+    prev_s = json.load(open(P("sma50_state.json"))) if os.path.exists(P("sma50_state.json")) else {"trades": [], "holding": {}}
+    try:
+        subprocess.run([sys.executable, "-I", P("sma50.py")], check=True, stdout=subprocess.DEVNULL)
+        ss = json.load(open(P("sma50_state.json")))
+        for t in ss["trades"][len(prev_s["trades"]):]:
+            note.append(f"50-day exit {t['pair']} P&L {t['pnl']:+.2f}")
+        for pair, o in ss["holding"].items():
+            if pair not in prev_s["holding"] or prev_s["holding"][pair]["entry_date"] != o["entry_date"]:
+                note.append(f"50-day buy {pair} at {o['entry']} ({o['entry_date']})")
+        status["sma50"] = {"file": "sma50_state.json", "last_data_date": ss["last_data_date"], "equity": ss["equity"],
+                           "return_pct": ss["return_pct"], "max_drawdown_pct": ss["max_drawdown_pct"],
+                           "buy_hold_equity": ss["buy_hold_equity"], "buy_hold_return_pct": ss["buy_hold_return_pct"],
+                           "closed_trades": ss["closed_trades"], "history_ok": ss["history_ok"],
+                           "holding": sorted(ss["holding"]), "in_cash": ss["in_cash"]}
+    except Exception as e:
+        note.append(f"50-day line error: {type(e).__name__}"[:80])
     st, cs = json.load(open(P("state.json"))), json.load(open(P("carry_state.json")))
     for t in st["trades"][len(prev["trades"]):]:
         note.append(f"exit {t['pair']} {'long' if t['side'] == 1 else 'short'} ({t['reason']}) P&L {t['pnl']:+.2f}")
