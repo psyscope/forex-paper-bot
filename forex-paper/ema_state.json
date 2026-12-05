@@ -1,8 +1,8 @@
 {
  "strategy": "EMA trend: 20/50 EMA cross, 200 EMA trend filter, RSI(14) 70/30 skip, 2x vol trailing stop",
  "start_after": "2026-12-02",
- "last_data_date": "2026-12-02",
- "days_of_history": 7149,
+ "last_data_date": "2026-12-03",
+ "days_of_history": 7150,
  "history_ok": true,
  "equity": 10000.0,
  "return_pct": 0.0,
@@ -15,33 +15,33 @@
  "skipped_crosses": [],
  "indicators": {
   "EURUSD": {
-   "close": 1.0856,
-   "ema20": 1.10038,
-   "ema50": 1.11415,
-   "ema200": 1.13922,
-   "rsi14": 28.9,
+   "close": 1.0827,
+   "ema20": 1.0987,
+   "ema50": 1.11292,
+   "ema200": 1.13865,
+   "rsi14": 27.1,
    "ema20_vs_50": "below",
-   "gap_20_50_pct": -1.236,
+   "gap_20_50_pct": -1.278,
    "close_vs_200": "below"
   },
   "GBPUSD": {
-   "close": 1.30191,
-   "ema20": 1.3161,
-   "ema50": 1.32553,
-   "ema200": 1.33541,
-   "rsi14": 31.1,
+   "close": 1.2982,
+   "ema20": 1.3144,
+   "ema50": 1.32446,
+   "ema200": 1.33504,
+   "rsi14": 28.8,
    "ema20_vs_50": "below",
-   "gap_20_50_pct": -0.712,
+   "gap_20_50_pct": -0.76,
    "close_vs_200": "below"
   },
   "USDJPY": {
-   "close": 161.35777,
-   "ema20": 159.32975,
-   "ema50": 158.74854,
-   "ema200": 157.9952,
-   "rsi14": 70.1,
+   "close": 160.34913,
+   "ema20": 159.42684,
+   "ema50": 158.81131,
+   "ema200": 158.01862,
+   "rsi14": 59.4,
    "ema20_vs_50": "above",
-   "gap_20_50_pct": 0.366,
+   "gap_20_50_pct": 0.388,
    "close_vs_200": "above"
   }
  }
