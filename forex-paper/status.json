@@ -1,4 +1,22 @@
 {
  "consecutive_failures": 0,
- "last_run": "2026-12-04"
+ "last_run": "2026-12-07",
+ "sma50": {
+  "file": "sma50_state.json",
+  "last_data_date": "2026-12-07",
+  "equity": 9987.02,
+  "return_pct": -0.13,
+  "max_drawdown_pct": 0.13,
+  "buy_hold_equity": 10016.38,
+  "buy_hold_return_pct": 0.16,
+  "closed_trades": 0,
+  "history_ok": true,
+  "holding": [
+   "USDJPY"
+  ],
+  "in_cash": [
+   "EURUSD",
+   "GBPUSD"
+  ]
+ }
 }
