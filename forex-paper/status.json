@@ -1,14 +1,14 @@
 {
  "consecutive_failures": 0,
- "last_run": "2026-12-07",
+ "last_run": "2026-12-08",
  "sma50": {
   "file": "sma50_state.json",
-  "last_data_date": "2026-12-07",
-  "equity": 9987.02,
-  "return_pct": -0.13,
+  "last_data_date": "2026-12-08",
+  "equity": 9991.72,
+  "return_pct": -0.08,
   "max_drawdown_pct": 0.13,
-  "buy_hold_equity": 10016.38,
-  "buy_hold_return_pct": 0.16,
+  "buy_hold_equity": 10016.56,
+  "buy_hold_return_pct": 0.17,
   "closed_trades": 0,
   "history_ok": true,
   "holding": [
