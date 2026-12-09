@@ -1,12 +1,12 @@
 {
- "last_data_date": "2026-12-08",
- "days_of_history": 51,
- "equity": 10214.13,
- "return_pct": 2.14,
+ "last_data_date": "2026-12-09",
+ "days_of_history": 52,
+ "equity": 10092.43,
+ "return_pct": 0.92,
  "realized_equity": 9876.02,
  "closed_trades": 1,
  "win_rate_pct": 0.0,
- "max_drawdown_pct": 1.31,
+ "max_drawdown_pct": 2.31,
  "open_positions": {
   "GBPUSD": {
    "side": -1,
@@ -14,7 +14,7 @@
    "entry": 1.31513,
    "units": 13475,
    "stop": 1.32255,
-   "last": 1.29908
+   "last": 1.30471
   },
   "EURUSD": {
    "side": -1,
@@ -22,7 +22,7 @@
    "entry": 1.0939,
    "units": 13459,
    "stop": 1.10133,
-   "last": 1.0846
+   "last": 1.088
   }
  },
  "trades": [
