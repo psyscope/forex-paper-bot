@@ -1,22 +1,22 @@
 {
  "strategy": "50-day average: hold each pair long while close > 50-day SMA, else cash; vs buy and hold",
  "start_after": "2026-12-03",
- "last_data_date": "2026-12-16",
- "days_of_history": 137,
+ "last_data_date": "2026-12-17",
+ "days_of_history": 138,
  "history_ok": true,
- "equity": 10019.68,
- "return_pct": 0.2,
- "max_drawdown_pct": 0.13,
- "buy_hold_equity": 9941.38,
- "buy_hold_return_pct": -0.59,
- "buy_hold_max_drawdown_pct": 1.11,
+ "equity": 10002.73,
+ "return_pct": 0.03,
+ "max_drawdown_pct": 0.17,
+ "buy_hold_equity": 9930.19,
+ "buy_hold_return_pct": -0.7,
+ "buy_hold_max_drawdown_pct": 1.22,
  "closed_trades": 0,
  "holding": {
   "USDJPY": {
    "entry_date": "2026-12-04",
    "entry": 161.0499,
    "units": 3333.33,
-   "last": 162.0142
+   "last": 161.18943
   }
  },
  "in_cash": [
@@ -26,22 +26,22 @@
  "trades": [],
  "indicators": {
   "EURUSD": {
-   "close": 1.0704,
-   "sma50": 1.10489,
+   "close": 1.0711,
+   "sma50": 1.10394,
    "close_vs_sma50": "below",
-   "gap_pct": -3.121
+   "gap_pct": -2.975
   },
   "GBPUSD": {
-   "close": 1.27603,
-   "sma50": 1.31972,
+   "close": 1.27743,
+   "sma50": 1.31885,
    "close_vs_sma50": "below",
-   "gap_pct": -3.31
+   "gap_pct": -3.141
   },
   "USDJPY": {
-   "close": 162.0142,
-   "sma50": 159.13372,
+   "close": 161.18943,
+   "sma50": 159.19195,
    "close_vs_sma50": "above",
-   "gap_pct": 1.81
+   "gap_pct": 1.255
   }
  }
 }
