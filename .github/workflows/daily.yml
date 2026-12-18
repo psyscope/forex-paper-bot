@@ -1,6 +1,6 @@
 name: Forex paper bot daily run
-# Paper-trading simulation only. Weekdays 06:07 UTC (09:07 Istanbul), Nov 23 to Dec 18 2026;
-# daily.py does nothing outside that window unless started by hand.
+# Paper-trading simulation only. Weekdays 06:07 UTC (09:07 Istanbul), open-ended (started Nov 23 2026, no end date).
+# Started by hand (workflow_dispatch), the run is marked "manual run" in log.md.
 on:
   schedule:
     - cron: "7 6 * * 1-5"

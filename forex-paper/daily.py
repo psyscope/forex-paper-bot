@@ -5,7 +5,7 @@
 3. Run sim.py (breakout line) and carry.py (carry line), then sma50.py (50-day average line; a failure there
    is noted and never stops the other two).
 4. Add one row to the table in log.md and update status.json (consecutive data failures).
-Test window: runs 2026-11-23 to 2026-12-18; outside it, exits without changes unless FORCE_RUN=1.
+Runs open-ended (the first 4-week test ran 2026-11-23 to 2026-12-18; there is no end date). FORCE_RUN=1 only marks a manual run in log.md.
 policy_rates.csv is not refreshed here (no reliable free source a script can check); it is kept as set and edited by hand."""
 import csv, datetime as dt, json, os, subprocess, sys, urllib.request, xml.etree.ElementTree as ET
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -13,7 +13,6 @@ URL = "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist-90d.xml"
 G10 = ["USD", "JPY", "GBP", "CHF", "AUD", "NZD", "CAD", "SEK", "NOK"]
 RANGES = {"USD": (0.9, 1.4), "JPY": (120, 230), "GBP": (0.7, 1.0), "CHF": (0.8, 1.1), "AUD": (1.3, 2.0),
           "NZD": (1.5, 2.3), "CAD": (1.3, 1.8), "SEK": (9, 13.5), "NOK": (9, 13.5)}
-FIRST, LAST = "2026-11-23", "2026-12-18"
 P = lambda f: os.path.join(HERE, f)
 
 def read_rows(f):
@@ -33,8 +32,6 @@ def fetch():
 
 def main():
     today = dt.datetime.now(dt.timezone.utc).date().isoformat()
-    if not (FIRST <= today <= LAST) and os.environ.get("FORCE_RUN") != "1":
-        print(f"{today} is outside the test window {FIRST}..{LAST}; nothing to do."); return
     status = json.load(open(P("status.json"))) if os.path.exists(P("status.json")) else {"consecutive_failures": 0}
     prev = json.load(open(P("state.json"))); prev_c = json.load(open(P("carry_state.json")))
     note, added = [], []
@@ -86,7 +83,6 @@ def main():
         note.append(f"carry rebalance {r['date']}: {r['to'][0]}/{r['to'][1]}")
     if added: note.insert(0, f"added {', '.join(sorted(added))}")
     if os.environ.get("FORCE_RUN") == "1": note.insert(0, "manual run")
-    if today >= LAST: note.append("FINAL RUN")
     opens = "; ".join(f"{p} {'long' if o['side'] == 1 else 'short'} {o['entry']}" for p, o in st["open_positions"].items()) or "none"
     row = (f"| {today} | {st['last_data_date']} | {st['equity']:.2f} | {st['return_pct']:+.2f}% | {cs['equity']:.2f} | "
            f"{cs['return_pct']:+.2f}% | {opens} | {st['closed_trades']} | {'; '.join(note) or '-'} |")
