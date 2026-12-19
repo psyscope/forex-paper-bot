@@ -6,7 +6,8 @@
    is noted and never stops the other two).
 4. Add one row to the table in log.md and update status.json (consecutive data failures).
 Runs open-ended (the first 4-week test ran 2026-11-23 to 2026-12-18; there is no end date). FORCE_RUN=1 only marks a manual run in log.md.
-policy_rates.csv is not refreshed here (no reliable free source a script can check); it is kept as set and edited by hand."""
+policy_rates.csv is not refreshed here (no reliable free source a script can check); it is edited by hand as a dated
+history (add a new row per rate change; carry.py uses the rate in force on each day)."""
 import csv, datetime as dt, json, os, subprocess, sys, urllib.request, xml.etree.ElementTree as ET
 HERE = os.path.dirname(os.path.abspath(__file__))
 URL = "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist-90d.xml"

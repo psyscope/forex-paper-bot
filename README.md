@@ -8,7 +8,7 @@ An open-ended paper test of simple forex strategies, running since 2026-11-23 (t
 - **50-day average line** (`forex-paper/sma50.py`): separate $10,000 paper account split across EURUSD, GBPUSD and USDJPY; each pair is held long while its daily close is above its 50-day simple moving average and sits in cash otherwise, tracked against buy and hold of the same three. Reads `sma50_seed.csv` (older ECB rows) plus `ecb_rates.csv`, writes `sma50_state.json`; `status.json` carries a summary under `sma50`.
 - **Carry line** (`forex-paper/carry.py`): long the highest-rate G10 currency against the lowest, monthly rebalance, separate $10,000 paper account. Reads `g10_rates.csv` and `policy_rates.csv`, writes `carry_state.json`.
 
-Prices are ECB euro reference rates (one daily fix), fetched from the ECB's 90-day XML and added by each run (existing rows are never changed). `forex-paper/log.md` holds one row per run; `forex-paper/status.json` counts consecutive data failures. `policy_rates.csv` is edited by hand: check it after G10 central bank decisions, since the carry line uses its current values for every day it replays.
+Prices are ECB euro reference rates (one daily fix), fetched from the ECB's 90-day XML and added by each run (existing rows are never changed). `forex-paper/log.md` holds one row per run; `forex-paper/status.json` counts consecutive data failures. `policy_rates.csv` is edited by hand: it is a dated history, so after a G10 central bank decision add a new row with the date the new rate takes effect (`as_of`) and leave the old row in place. The carry line uses, for each day, the rate that was in force that day, so a rate change never rewrites past days.
 
 Run locally:
 
