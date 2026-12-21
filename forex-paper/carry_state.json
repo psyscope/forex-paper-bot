@@ -1,7 +1,7 @@
 {
- "last_data_date": "2026-12-17",
- "equity": 9924.33,
- "return_pct": -0.76,
+ "last_data_date": "2026-12-21",
+ "equity": 9971.26,
+ "return_pct": -0.29,
  "holding": "long AUD / short CHF",
  "rate_diff_pct": 4.85,
  "max_drawdown_pct": 3.43,
@@ -12,6 +12,10 @@
    "to": [
     "AUD",
     "CHF"
+   ],
+   "rates_pct": [
+    4.85,
+    0.0
    ]
   }
  ]
