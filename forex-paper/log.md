@@ -33,3 +33,4 @@ Added 2026-11-20 at Tim's request: a separate $10,000 carry line (carry.py): lon
 | 2026-12-25 | 2026-12-24 | 10716.26 | +7.16% | 10008.75 | +0.09% | GBPUSD short 1.31513; EURUSD short 1.0939; USDJPY long 161.86535 | 1 | added 2026-12-24 |
 | 2026-12-28 | 2026-12-28 | 10800.84 | +8.01% | 9993.78 | -0.06% | GBPUSD short 1.31513; EURUSD short 1.0939; USDJPY long 161.86535 | 1 | added 2026-12-28 |
 | 2026-12-29 | 2026-12-28 | 10800.84 | +8.01% | 9993.78 | -0.06% | GBPUSD short 1.31513; EURUSD short 1.0939; USDJPY long 161.86535 | 1 | no new data |
+| 2026-12-30 | 2026-12-29 | 10843.96 | +8.44% | 10024.32 | +0.24% | GBPUSD short 1.31513; EURUSD short 1.0939; USDJPY long 161.86535 | 1 | added 2026-12-29 |
