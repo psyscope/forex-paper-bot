@@ -1,8 +1,8 @@
 {
- "last_data_date": "2026-12-30",
- "days_of_history": 66,
- "equity": 11013.99,
- "return_pct": 10.14,
+ "last_data_date": "2026-12-31",
+ "days_of_history": 67,
+ "equity": 11026.95,
+ "return_pct": 10.27,
  "realized_equity": 9876.02,
  "closed_trades": 1,
  "win_rate_pct": 0.0,
@@ -13,16 +13,20 @@
    "entry_date": "2026-11-19",
    "entry": 1.31513,
    "units": 13475,
-   "stop": 1.32255,
-   "last": 1.26989
+   "stop": 1.27813,
+   "start_stop": 1.32255,
+   "best_close": 1.27071,
+   "last": 1.27071
   },
   "EURUSD": {
    "side": -1,
    "entry_date": "2026-11-23",
    "entry": 1.0939,
    "units": 13459,
-   "stop": 1.10133,
-   "last": 1.0597
+   "stop": 1.06593,
+   "start_stop": 1.10133,
+   "best_close": 1.0585,
+   "last": 1.0585
   },
   "USDJPY": {
    "side": 1,
@@ -30,7 +34,7 @@
    "entry": 161.86535,
    "units": 17958,
    "stop": 160.97515,
-   "last": 162.52713
+   "last": 162.59802
   }
  },
  "trades": [
