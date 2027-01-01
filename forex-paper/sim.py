@@ -3,12 +3,20 @@ Data: ECB euro reference rates (one daily fix ~16:00 CET), converted to EURUSD, 
 Strategy: 20-day close breakout, entries filtered by trend: MA50>MA200 once 200 days exist,
 else close vs MA50 once 50 days exist, else no filter. Exit on opposite 10-day close extreme,
 trend flip against the position, or stop (2x avg abs daily move at entry). Size = 1% of equity
-at risk per trade. Spread cost: EURUSD 1.0 pip, GBPUSD 1.5 pip, USDJPY 1.5 pip per round trip.
+at risk per trade.
+Trailing stop (from the TRAIL_FROM close on): once a trade's best close is TRAIL_TRIGGER x its starting risk
+(the entry-to-stop distance set at entry) in profit, the stop follows TRAIL_DISTANCE x that risk behind the best
+close. It only ever moves in the trade's favour. Each day is checked against the stop set by earlier closes, then
+the stop is moved, so a new stop first counts on the next day. Trades already open on TRAIL_FROM are covered using
+closes from that day on, so no day before it changes. A moved stop adds "start_stop" and "best_close" to the trade
+in state.json, and an exit on it has the reason "trailing stop".
+Spread cost: EURUSD 1.0 pip, GBPUSD 1.5 pip, USDJPY 1.5 pip per round trip.
 Paper only. Trades only on dates after START; earlier rows are indicator history.
 Usage: python3 sim.py  -> prints JSON summary; writes state.json"""
 import csv, json, os, statistics as st
 HERE = os.path.dirname(os.path.abspath(__file__))
 START = "2026-11-18"; EQ0 = 10000.0; RISK = 0.01
+TRAIL_FROM = "2026-12-31"; TRAIL_TRIGGER = 2.0; TRAIL_DISTANCE = 1.0  # last two in multiples of starting risk
 SPREAD = {"EURUSD": 0.00010, "GBPUSD": 0.00015, "USDJPY": 0.015}
 rows = sorted(csv.DictReader(open(os.path.join(HERE, "ecb_rates.csv"))), key=lambda r: r["Date"])
 dates = [r["Date"] for r in rows]
@@ -17,7 +25,7 @@ px = {"EURUSD": [float(r["USD"]) for r in rows],
       "USDJPY": [float(r["JPY"]) / float(r["USD"]) for r in rows]}
 def usd(pair, pnl_quote, price):  # convert P&L in quote ccy to USD
     return pnl_quote / price if pair == "USDJPY" else pnl_quote
-eq = EQ0; pos = {}; trades = []; curve = []
+eq = EQ0; pos = {}; best = {}; trades = []; curve = []
 for i, d in enumerate(dates):
     for pair, p in px.items():
         c = p[i]
@@ -29,13 +37,19 @@ for i, d in enumerate(dates):
         o = pos.get(pair)
         if o:
             s = o["side"]; reason = None
-            if (s == 1 and c <= o["stop"]) or (s == -1 and c >= o["stop"]): reason = "stop"
+            if (s == 1 and c <= o["stop"]) or (s == -1 and c >= o["stop"]): reason = "trailing stop" if "start_stop" in o else "stop"
             elif (s == 1 and c < lo10) or (s == -1 and c > hi10): reason = "10d exit"
             elif trend == -s: reason = "trend flip"
             if reason:
                 pnl = usd(pair, (c - o["entry"]) * s * o["units"] - SPREAD[pair] * o["units"], c)
                 eq += pnl; trades.append({**o, "pair": pair, "exit_date": d, "exit": round(c, 5), "pnl": round(pnl, 2), "reason": reason})
-                del pos[pair]
+                del pos[pair]; best.pop(pair, None)
+            elif d >= TRAIL_FROM:
+                best[pair] = max(best.get(pair, c) * s, c * s) * s  # best close since entry, or since TRAIL_FROM if later
+                risk = abs(o["entry"] - o.get("start_stop", o["stop"]))
+                new = round(best[pair] - s * TRAIL_DISTANCE * risk, 5)
+                if (best[pair] - o["entry"]) * s >= TRAIL_TRIGGER * risk and (new - o["stop"]) * s > 0:
+                    o.setdefault("start_stop", o["stop"]); o["stop"] = new; o["best_close"] = round(best[pair], 5)
         if d > START and pair not in pos:
             side = 1 if (c > hi20 and trend >= 0) else -1 if (c < lo20 and trend <= 0) else 0
             if side:
